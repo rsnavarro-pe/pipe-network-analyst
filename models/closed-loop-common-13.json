@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "water": {"densityKgM3": 998, "kinematicViscosityM2s": 0.000001004},
+  "nodes": [
+    {"id": "N14", "type": "junction", "elevationM": 0, "demandM3s": 0},
+    {"id": "PumpOut", "type": "junction", "elevationM": 0, "demandM3s": 0},
+    {"id": "N15", "type": "junction", "elevationM": 0, "demandM3s": 0},
+    {"id": "N16", "type": "junction", "elevationM": 0, "demandM3s": 0},
+    {"id": "N17", "type": "junction", "elevationM": 0, "demandM3s": 0},
+    {"id": "N18", "type": "junction", "elevationM": 0, "demandM3s": 0},
+    {"id": "N19", "type": "junction", "elevationM": 0, "demandM3s": 0},
+    {"id": "N20", "type": "top-up-tank", "elevationM": 3.048, "liquidDepthM": 0.6096, "surfacePressurePa": 0},
+    {"id": "N21", "type": "junction", "elevationM": 0, "demandM3s": 0}
+  ],
+  "pipes": [
+    {"id": "P16", "from": "PumpOut", "to": "N15", "lengthM": 27.432, "diameterM": 0.1016, "roughnessM": 0.00004572},
+    {"id": "P17", "from": "N15", "to": "N16", "lengthM": 30.48, "diameterM": 0.1016, "roughnessM": 0.00004572, "minorLossK": 4},
+    {"id": "P18", "from": "N16", "to": "N17", "lengthM": 27.432, "diameterM": 0.1016, "roughnessM": 0.00004572},
+    {"id": "P19", "from": "N17", "to": "N14", "lengthM": 30.48, "diameterM": 0.1016, "roughnessM": 0.00004572, "minorLossK": 3},
+    {"id": "P20", "from": "N15", "to": "N18", "lengthM": 21.336, "diameterM": 0.1016, "roughnessM": 0.00004572},
+    {"id": "P21", "from": "N18", "to": "N19", "lengthM": 30.48, "diameterM": 0.1016, "roughnessM": 0.00004572, "minorLossK": 2},
+    {"id": "P22", "from": "N19", "to": "N16", "lengthM": 21.336, "diameterM": 0.1016, "roughnessM": 0.00004572},
+    {"id": "P23", "from": "N20", "to": "N21", "lengthM": 6.33984, "diameterM": 0.1016, "roughnessM": 0.00004572},
+    {"id": "P24", "from": "N21", "to": "N14", "lengthM": 0.3048, "diameterM": 0.1016, "roughnessM": 0.00004572}
+  ],
+  "pumps": [
+    {"id": "PU1", "from": "N14", "to": "PumpOut", "curve": [
+      {"flowM3s": 0, "headM": 10.668},
+      {"flowM3s": 0.00630901964, "headM": 8.5344},
+      {"flowM3s": 0.01261803928, "headM": 6.096},
+      {"flowM3s": 0.01892705892, "headM": 2.4384}
+    ]}
+  ]
+}

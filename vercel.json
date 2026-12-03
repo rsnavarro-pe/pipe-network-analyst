@@ -1,0 +1,8 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "public",
+  "rewrites": [
+    { "source": "/api/example", "destination": "/api/example.json" },
+    { "source": "/api/example/:slug", "destination": "/api/example/:slug.json" }
+  ]
+}

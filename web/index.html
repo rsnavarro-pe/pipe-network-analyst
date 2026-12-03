@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f3f5f5">
+    <title>Pipe Network Analyst — Steady State Solver</title>
+    <link rel="stylesheet" href="/editor.css">
+    <dialog id="command-palette-dialog" class="command-palette-dialog" aria-label="Command palette">
+      <div class="command-palette-box">
+        <input id="command-palette-input" type="search" placeholder="Jump to node, pipe, analysis module, or example…" autocomplete="off" aria-label="Search commands">
+        <ul id="command-palette-list" class="command-palette-list" role="listbox"></ul>
+      </div>
+    </dialog>
+    <script type="module" src="/editor.mjs"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="brand"><span class="brand-mark" data-icon="pipe"></span><span class="app-name"><span>Pipe Network Analyst</span><span class="app-subtitle">Steady State Solver</span></span></div>
+        <div class="project-summary">
+          <p id="model-status" class="eyebrow">Example model</p>
+          <input id="project-title" aria-label="Model name" value="Six-pipe loop" maxlength="100" disabled>
+          <p id="model-meta" class="model-meta">Steady-state water</p>
+        </div>
+        <div class="project-actions">
+          <div class="unit-control"><label for="unit-system">Display units</label>
+            <select id="unit-system">
+              <option value="us">US customary</option>
+              <option value="si">Metric</option>
+            </select>
+          </div>
+          <details id="file-menu" class="toolbar-menu">
+            <summary class="tool-button">File</summary>
+            <div class="sample-actions toolbar-popover end-popover">
+              <button id="new-model" data-icon="new" class="button secondary" type="button" disabled>New model</button>
+              <button id="open-model" data-icon="open" class="button secondary" type="button" disabled>Open (.json / .inp / .net)</button>
+              <button id="save-model" data-icon="save" class="button secondary" type="button" disabled>Save as .json</button>
+              <button id="save-inp" data-icon="save" class="button secondary" type="button">Save as .inp</button>
+            </div>
+          </details>
+          <span id="status-chip" class="status-chip">Loading</span>
+          <button id="solve" data-icon="run" class="button primary" type="button" disabled>Run solver</button>
+          <input id="model-file" type="file" accept=".json,.inp,.net,application/json,text/plain" hidden>
+        </div>
+      </div>
+      <nav id="module-nav" class="module-nav" aria-label="Analysis modules">
+        <button type="button" class="module-pill" data-module="modeler" aria-pressed="true">Modeler</button>
+        <button type="button" class="module-pill" data-module="profile" aria-pressed="false">HGL / EGL Profile</button>
+        <span class="module-sep" aria-hidden="true"></span>
+        <button type="button" class="module-pill secondary" id="open-command-palette" title="Quick jump to any node, pipe, module, or example (Cmd/Ctrl+K)">⌘K Palette</button>
+      </nav>
+    </header>
+    <main class="editor-shell" data-compact-view="schematic">
+      <p id="file-status" class="file-status" role="status" hidden></p>
+      <nav class="compact-navigation" aria-label="Workspace panels">
+        <button type="button" data-compact-panel="schematic" aria-pressed="true" aria-controls="schematic-stage">Schematic</button>
+        <button type="button" data-compact-panel="properties" aria-pressed="false" aria-controls="properties-panel">Properties</button>
+        <button type="button" data-compact-panel="results" aria-pressed="false" aria-controls="results-panel">Results</button>
+      </nav>
+      <div class="workspace">
+        <section id="schematic-stage" class="schematic" aria-labelledby="diagram-title">
+          <h2 id="diagram-title" class="visually-hidden">Network schematic</h2>
+          <div id="drawing-tools" class="drawing-tools" role="group" aria-label="Build and edit">
+            <button class="tool-button" data-tool="select" type="button" aria-label="Select" aria-pressed="true" title="Select"><span class="build-caption">Select</span></button>
+            <details id="selection-tools" class="toolbar-menu">
+              <summary class="tool-button" data-icon="box-select" aria-label="Selection modes" title="Selection modes"><span class="build-caption">Selection</span></summary>
+              <div class="sample-actions toolbar-popover">
+                <button class="tool-button" data-tool="box-select" type="button" aria-pressed="false">Box Select</button>
+                <button class="tool-button" data-tool="select-links" type="button" aria-pressed="false">Select links</button>
+                <button class="tool-button" data-tool="box-select-links" type="button" aria-pressed="false">Box Select links</button>
+              </div>
+            </details>
+            <button id="pan-map" type="button" class="tool-button" data-icon="pan" aria-label="Pan" aria-pressed="false" title="Drag to pan the schematic"><span class="build-caption">Pan</span></button>
+            <button class="tool-button" data-tool="pipe" type="button" aria-label="Connect pipe" aria-pressed="false" title="Connect pipe"><span class="build-caption">Connect pipe</span></button>
+            <details id="node-tools" class="toolbar-menu">
+              <summary class="tool-button" data-icon="junction" aria-label="Nodes" title="Add nodes"><span class="build-caption">Nodes</span></summary>
+              <div class="sample-actions toolbar-popover">
+                <button class="tool-button" data-tool="junction" type="button" aria-pressed="false">Add junction</button>
+                <button class="tool-button" data-tool="hydrant" type="button" aria-pressed="false">Add hydrant</button>
+                <button class="tool-button" data-tool="reservoir" type="button" aria-pressed="false">Add reservoir</button>
+                <button class="tool-button" data-tool="top-up-tank" type="button" aria-pressed="false">Add top-up tank</button>
+                <button class="tool-button" data-tool="pressurized-tank" type="button" aria-pressed="false">Add pressurized tank</button>
+                <button class="tool-button" data-tool="fire-sprinkler" type="button" aria-pressed="false">Add fire sprinkler</button>
+                <button class="tool-button" data-tool="add-riser" type="button" aria-pressed="false" aria-haspopup="dialog">Add Riser</button>
+              </div>
+            </details>
+            <details id="pump-tools" class="toolbar-menu">
+              <summary class="tool-button" data-icon="pump" aria-label="Pump" title="Add pumps"><span class="build-caption">Pump</span></summary>
+              <div class="sample-actions toolbar-popover">
+                <button class="tool-button" data-tool="pump" type="button" aria-pressed="false">Fixed-speed pump</button>
+                <button class="tool-button" data-tool="fixed-rate-pump" type="button" aria-pressed="false">Fixed mass flow pump</button>
+                <button class="tool-button" data-tool="submerged-pump" type="button" aria-pressed="false">Submerged pump</button>
+                <button class="tool-button" data-tool="vertical-pump" type="button" aria-pressed="false">Vertical submerged pump</button>
+              </div>
+            </details>
+            <details id="loss-tools" class="toolbar-menu">
+              <summary class="tool-button" data-icon="prv" aria-label="Control / Loss" title="Add control and loss elements"><span class="build-caption">Control / Loss</span></summary>
+              <div class="sample-actions toolbar-popover end-popover">
+                <button class="tool-button" data-tool="prv" type="button" aria-pressed="false">Add PRV</button>
+                <button class="tool-button" data-tool="bpv" type="button" aria-pressed="false">Add BPV</button>
+                <button class="tool-button" data-tool="fcv" type="button" aria-pressed="false">Add FCV</button>
+                <button class="tool-button" data-tool="orifice" type="button" aria-pressed="false">Add orifice</button>
+              </div>
+            </details>
+            <button aria-label="Undo" id="undo-move" type="button" class="tool-button" data-icon="undo"
+              aria-keyshortcuts="Control+z Meta+z" title="Undo edit (Ctrl or Cmd+Z)" disabled></button>
+            <button aria-label="Redo" id="redo-move" type="button" class="tool-button" data-icon="redo"
+              aria-keyshortcuts="Control+Shift+z Meta+Shift+z Control+y" title="Redo edit (Ctrl or Cmd+Shift+Z)" disabled></button>
+            <details id="layout-tools" class="toolbar-menu">
+              <summary class="tool-button" data-icon="align" aria-label="Layout" title="Layout"><span class="build-caption">Layout</span></summary>
+              <div class="sample-actions toolbar-popover end-popover">
+                <button type="button" class="quiet-button" data-layout-action="align" data-axis="1" disabled>Align in a row</button>
+                <button type="button" class="quiet-button" data-layout-action="align" data-axis="0" disabled>Align in a column</button>
+                <button type="button" class="quiet-button" data-layout-action="distribute" data-axis="0" disabled>Distribute horizontally</button>
+                <button type="button" class="quiet-button" data-layout-action="distribute" data-axis="1" disabled>Distribute vertically</button>
+                <button type="button" class="quiet-button" data-layout-action="riser" disabled>Stack nodes for riser</button>
+                <button id="snap-map" type="button" class="tool-button" data-icon="grid" aria-pressed="false"
+                  title="Align moved nodes to the schematic grid">Snap to Grid</button>
+                <button id="draw-to-scale" type="button" class="tool-button" data-icon="grid" aria-pressed="false"
+                  title="Derive pipe lengths from schematic grid coordinates">Draw to Scale</button>
+                <label class="scale-step-control">Grid step
+                  <input id="grid-step-input" type="number" min="0.1" step="any" value="10" aria-label="Grid step length">
+                  <span id="grid-step-unit">ft</span>
+                </label>
+                <button id="copy-branch" type="button" class="tool-button" data-icon="copy"
+                  aria-keyshortcuts="Control+c Meta+c" title="Copy selected nodes and the links between them" disabled>Copy</button>
+                <button id="paste-branch" type="button" class="tool-button" data-icon="paste"
+                  aria-keyshortcuts="Control+v Meta+v" title="Paste a copy into this schematic" disabled>Paste</button>
+                <button id="delete-selected-nodes" type="button" class="quiet-button danger"
+                  aria-keyshortcuts="Delete" disabled>Delete selected nodes</button>
+                <button id="delete-selected-links" type="button" class="quiet-button danger"
+                  aria-keyshortcuts="Delete" disabled>Delete selected links</button>
+              </div>
+            </details>
+          </div>
+          <div class="schematic-viewbar" role="group" aria-label="View and annotations">
+            <select id="drawing-type" class="drawing-type" aria-label="Drawing type" title="Switch between plan and elevation-aware isometric views">
+              <option value="plan">Plan (2D)</option>
+              <option value="isometric">Isometric</option>
+            </select>
+            <div class="zoom-controls">
+              <button id="zoom-out" type="button" class="tool-button" data-icon="zoom-out" aria-label="Zoom out" title="Zoom out"></button>
+              <output id="map-zoom" aria-label="Zoom level">100%</output>
+              <button id="zoom-in" type="button" class="tool-button" data-icon="zoom-in" aria-label="Zoom in" title="Zoom in"></button>
+            </div>
+            <button id="fit-map" type="button" class="tool-button" data-icon="fit" title="Fit all network elements in view">Fit to View</button>
+            <details id="label-tools" class="toolbar-menu">
+              <summary class="tool-button" data-icon="results">Labels</summary>
+              <div class="sample-actions toolbar-popover">
+                <button class="tool-button" type="button" data-label-preset="ids" aria-pressed="true">IDs only</button>
+                <button class="tool-button" type="button" data-label-preset="flow-pressure" aria-pressed="false">Flow &amp; Pressure</button>
+                <button class="tool-button" type="button" data-label-preset="flow-velocity" aria-pressed="false">Flow &amp; Velocity</button>
+                <button class="tool-button" type="button" data-label-preset="flow-head-loss" aria-pressed="false">Flow &amp; Head Loss</button>
+                <button class="tool-button" type="button" data-label-preset="hgl" aria-pressed="false">HGL</button>
+                <label class="color-option"><input type="checkbox" id="show-node-labels" checked> Node labels</label>
+                <label class="color-option"><input type="checkbox" id="show-link-labels" checked> Link labels</label>
+                <label class="color-option"><input type="checkbox" id="show-elevation-labels"> Elevation Labels</label>
+                <label class="color-option"><input type="checkbox" id="show-hover-tooltips" checked> Hover Tooltips</label>
+                <button id="reset-view-settings" class="quiet-button" type="button">Reset View Settings</button>
+              </div>
+            </details>
+            <details id="color-tools" class="toolbar-menu">
+              <summary class="tool-button" data-icon="color-scale">Colors</summary>
+              <div class="sample-actions toolbar-popover">
+                <label class="color-option"><input type="checkbox" id="color-pressure"> Junction pressure</label>
+                <label class="color-option"><input type="checkbox" id="color-velocity"> Pipe velocity</label>
+              </div>
+            </details>
+            <details id="blueprint-tools" class="toolbar-menu">
+              <summary class="tool-button" data-icon="grid" title="Overlay a custom floorplan or site plan behind the schematic">Blueprint</summary>
+              <div class="sample-actions toolbar-popover blueprint-popover">
+                <button id="blueprint-upload-btn" class="quiet-button" type="button">Load image…</button>
+                <input id="blueprint-file" type="file" accept="image/*" hidden>
+                <span id="blueprint-status" class="blueprint-status">No image loaded</span>
+                <label class="blueprint-range">
+                  <span>Opacity <output id="blueprint-opacity-val">45%</output></span>
+                  <input id="blueprint-opacity" type="range" min="0" max="100" value="45" disabled>
+                </label>
+                <label class="blueprint-range">
+                  <span>Scale <output id="blueprint-scale-val">100%</output></span>
+                  <input id="blueprint-scale" type="range" min="25" max="300" value="100" disabled>
+                </label>
+                <button id="blueprint-clear" class="quiet-button danger" type="button" disabled>Clear blueprint</button>
+              </div>
+            </details>
+            <button id="map-flow-arrows" class="tool-button" data-icon="flow" type="button" aria-pressed="true"
+              aria-controls="diagram" title="Show or hide solved flow direction arrows">Flow arrows</button>
+            <div class="map-change-controls">
+              <button id="map-change" class="tool-button" data-icon="change" type="button" aria-pressed="false"
+                aria-controls="diagram" title="Re-solve an edited worked example to show changes" disabled>Change</button>
+              <select id="map-change-format" aria-label="Schematic change display" aria-controls="diagram" hidden>
+                <option value="units">Units</option>
+                <option value="percent">Percent</option>
+              </select>
+            </div>
+            <details id="examples" class="toolbar-menu">
+              <summary class="tool-button" data-icon="examples">Examples</summary>
+              <div class="sample-actions">
+                <button data-worked="single-pipe" class="quiet-button" type="button" disabled>Single pipe</button>
+                <button data-worked="three-reservoir" class="quiet-button" type="button" disabled>Three reservoirs</button>
+                <button id="reset" class="quiet-button" type="button" disabled>Six-pipe loop</button>
+                <button id="pump-example" data-worked="parallel-pumps" class="quiet-button" type="button" disabled>Parallel pumps</button>
+                <button id="prv-example" data-worked="prv-case-42" class="quiet-button" type="button" disabled>PRV Case 42</button>
+                <button id="bpv-example" data-worked="bpv-case-44" class="quiet-button" type="button" disabled>BPV Case 44</button>
+                <button id="fcv-example" data-worked="fcv-common-10" class="quiet-button" type="button" disabled>FCV example</button>
+                <button id="closed-loop-example" data-worked="closed-loop-common-13" class="quiet-button" type="button" disabled>Closed-loop example</button>
+                <button id="fluid-zones-example" data-worked="fluid-zones-common-14" class="quiet-button" type="button" disabled>Fluid Zones example</button>
+                <button id="submerged-pump-example" data-worked="submerged-pump-common-15" class="quiet-button" type="button" disabled>Submerged pump example</button>
+                <button id="vertical-pump-example" data-worked="vertical-pump-common-16" class="quiet-button" type="button" disabled>Vertical pump example</button>
+                <button id="orifice-example" data-worked="orifices-common-17" class="quiet-button" type="button" disabled>Orifices example</button>
+                <button id="orifice-auto-example" data-worked="orifices-auto-common-18" class="quiet-button" type="button" disabled>Orifice sizing example</button>
+                <button data-worked="tank-fixed-demand-general-02" class="quiet-button" type="button" disabled>Tank to fixed demand</button>
+                <button data-worked="gravity-outlets-general-03" class="quiet-button" type="button" disabled>Gravity to three outlets</button>
+                <button data-worked="pipe-replacement-general-11" class="quiet-button" type="button" disabled>Steel vs. PVC replacement</button>
+                <button data-worked="iso-05-water-distribution" class="quiet-button" type="button" disabled>ISO 05 · Water Distribution</button>
+                <button data-worked="iso-07-fire-protection" class="quiet-button" type="button" disabled>ISO 07 · Fire Protection</button>
+                <button data-worked="iso-08-water-mist" class="quiet-button" type="button" disabled>ISO 08 · Fire Protection Water Mist</button>
+                <button data-worked="fire-hydrant-flow-test" class="quiet-button" type="button" disabled>Fire Hydrant Flow Test (NFPA 291)</button>
+                <button data-worked="epanet-net1" class="quiet-button" type="button" disabled>EPANET Net1</button>
+                <button data-worked="epanet-net2" class="quiet-button" type="button" disabled>EPANET Net2</button>
+                <button data-worked="epanet-net3" class="quiet-button" type="button" disabled>EPANET Net3</button>
+                <button data-worked="epanet-net4" class="quiet-button" type="button" disabled>EPANET Net4</button>
+                <button data-worked="demo-1" class="quiet-button" type="button" disabled>Demo 1</button>
+                <button data-worked="kypipe-example-2" class="quiet-button" type="button" disabled>KYPIPE Example 2</button>
+                <button data-worked="kypipe-example-5" class="quiet-button" type="button" disabled>KYPIPE Example 5</button>
+                <button data-worked="kypipe-example-8" class="quiet-button" type="button" disabled>KYPIPE Example 8</button>
+              </div>
+            </details>
+            <button id="worked-toggle" class="tool-button" data-icon="examples" type="button" aria-controls="worked-example" aria-expanded="false" hidden>Worked example</button>
+          </div>
+          <p id="tool-help" class="tool-help" role="status" hidden></p>
+          <p id="map-navigation-help" class="visually-hidden">Use Box Select and drag around several nodes, then drag any selected node to move them together. In Select mode, drag a node to move it or use Move node in Properties. Scroll or use plus and minus to zoom. Use the Pan button and drag, or use the arrow keys. Press Home to fit the network.</p>
+          <div class="map-scroller">
+            <div class="network-map" id="network-map" role="group" aria-label="Network drawing"
+              aria-describedby="tool-help map-navigation-help" tabindex="0">
+              <svg id="diagram" class="schematic-geometry" aria-hidden="true" focusable="false"></svg>
+              <div id="map-labels"></div>
+              <div id="map-scale-bar" class="map-scale-bar" aria-live="polite" hidden></div>
+              <div id="map-hover-tooltip" class="map-hover-tooltip" role="tooltip" hidden></div>
+              <div id="map-empty" class="map-empty" hidden>
+                <strong>Start your network</strong>
+                <span>Choose a node tool, then place the node on the schematic.</span>
+              </div>
+            </div>
+          </div>
+          <div class="map-legend">
+            <span data-icon="reservoir">Reservoir</span>
+            <span data-icon="top-up-tank">Top-up tank</span>
+            <span data-icon="junction">Junction</span>
+            <span data-icon="hydrant">Hydrant</span>
+            <span data-icon="pipe">Pipe</span>
+            <span data-icon="pump">Pump</span>
+            <span data-icon="prv">PRV</span>
+            <span data-icon="bpv">BPV</span>
+            <span data-icon="fcv">FCV</span>
+            <span data-icon="orifice">Orifice</span>
+            <span id="flow-legend" data-icon="flow" hidden>Solved flow direction</span>
+            <span id="map-results-legend" data-icon="results" hidden><span id="map-preset-description"></span></span>
+            <span id="map-change-legend" data-icon="change" hidden>
+              <span id="map-change-description"></span>
+              <span class="change-key" data-change-trend="increase">+ Increase</span>
+              <span class="change-key" data-change-trend="decrease">− Decrease</span>
+              <span class="change-key" data-change-trend="unchanged">0 No change</span>
+            </span>
+          </div>
+          <div id="map-color-legends" class="map-color-legends" aria-label="Hydraulic color scales" hidden>
+            <div id="pressure-scale-legend" class="scale-legend" role="group" hidden>
+              <strong class="scale-title"></strong>
+              <div class="scale-ramp" aria-hidden="true"></div>
+              <div class="scale-endpoints"><span></span><span></span></div>
+            </div>
+            <div id="velocity-scale-legend" class="scale-legend" role="group" hidden>
+              <strong class="scale-title"></strong>
+              <div class="scale-ramp" aria-hidden="true"></div>
+              <div class="scale-endpoints"><span></span><span></span></div>
+            </div>
+          </div>
+          <div id="solve-status" class="solve-status" role="status" aria-live="polite">Loading the six-pipe example…</div>
+          <section id="worked-example" aria-labelledby="worked-heading" hidden>
+            <div class="drawer-header"><h3 id="worked-heading">Worked example</h3><button id="worked-close" type="button" class="tool-button" aria-label="Close worked example" data-icon="close"></button></div>
+            <p id="worked-summary"></p>
+            <p id="worked-exercise"></p>
+            <table id="worked-values" aria-label="Original and what-if results" hidden>
+              <thead>
+                <tr>
+                  <th scope="col">Result</th>
+                  <th scope="col">Original</th>
+                  <th scope="col">What-if</th>
+                  <th scope="col">Change</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </section>
+        </section>
+        <aside class="inspector-dock" aria-label="Inspector and results">
+          <div class="dock-tabs" role="tablist" aria-label="Inspector views">
+            <button id="properties-tab" type="button" role="tab" aria-selected="true" aria-controls="properties-panel">Properties</button>
+            <button id="results-tab" type="button" role="tab" aria-selected="false" aria-controls="results-panel" tabindex="-1">Results</button>
+          </div>
+          <section id="properties-panel" class="dock-panel inspector" role="tabpanel" aria-labelledby="properties-tab">
+            <div class="inspector-body">
+              <div class="component-control">
+                <div class="property-picker-heading">
+                  <label for="component">Network element</label>
+                  <button id="back-to-results" class="quiet-button" type="button" aria-controls="results-panel" disabled>Back to Results</button>
+                </div>
+                <select id="component" disabled></select>
+              </div>
+              <form id="properties"></form>
+              <details id="fluid-zones">
+                <summary>Fluid zones</summary>
+                <div id="zone-list"></div>
+                <button id="add-fluid-zone" type="button" class="quiet-button" disabled>Add fluid zone</button>
+              </details>
+            </div>
+          </section>
+          <section id="results-panel" class="dock-panel results" role="tabpanel" aria-labelledby="results-tab" tabindex="-1" hidden>
+            <div id="results-stale" class="results-stale" hidden>
+              <div class="results-stale-message" role="status">
+                <strong>Out of date</strong>
+                <span id="results-stale-detail">Showing the last successful solve. Run the solver to update.</span>
+              </div>
+              <button id="results-solve" class="button primary" data-icon="run" type="button" disabled>Run solver</button>
+            </div>
+            <p id="result-method" class="result-method">Darcy–Weisbach</p>
+            <p id="results-empty" class="results-empty">Run the solver to view network results.</p>
+            <div id="result-data" hidden>
+              <dl id="metrics" class="metrics"></dl>
+              <div class="result-toolbar">
+                <label class="result-picker" for="result-table">Result set <select id="result-table"></select></label>
+                <button id="jump-to-selected-row" class="button secondary" type="button" disabled>Jump to Selected Row</button>
+                <button id="inspect-selected-result" class="button secondary" type="button" aria-controls="properties-panel" disabled>Inspect Selected</button>
+                <button id="export-all-results" class="button secondary" type="button">Export All Results</button>
+                <button id="open-results-shortcuts" class="button secondary" type="button" aria-haspopup="dialog"
+                  aria-controls="results-shortcuts">Keyboard Shortcuts</button>
+              </div>
+              <div class="tables">
+                <section data-result-panel="node" aria-labelledby="node-results-title">
+                  <div class="results-table-heading">
+                    <h3 id="node-results-title">Nodes</h3>
+                    <button id="back-to-nodes-summary" class="quiet-button" type="button" aria-controls="metrics">Back to Summary</button>
+                  </div>
+                  <div class="result-search">
+                    <input id="node-search" type="search" aria-label="Search nodes" aria-controls="node-results" placeholder="Search nodes">
+                    <span id="node-search-status" role="status"></span>
+                    <div class="result-selection-actions" role="group" aria-label="Node selection">
+                      <button id="select-all-node-rows" class="quiet-button" type="button" disabled>Select All</button>
+                      <button id="clear-node-row-selection" class="quiet-button" type="button" disabled>Clear Selection</button>
+                      <button id="edit-selected-node-rows" class="quiet-button" type="button" disabled>Edit selected</button>
+                      <button id="export-selected-node-csv" class="quiet-button" type="button" disabled>Export Selected CSV</button>
+                      <button id="export-filtered-node-csv" class="quiet-button" type="button" disabled>Export Filtered CSV</button>
+                      <label class="result-selected-filter"><input id="show-selected-node-rows" type="checkbox" aria-controls="node-results"> Show Selected Only</label>
+                    </div>
+                  </div>
+                  <div class="table-scroll" tabindex="0" role="region" aria-labelledby="node-results-title"><table id="node-results" aria-labelledby="node-results-title"></table></div>
+                </section>
+                <section data-result-panel="pipe" aria-labelledby="pipe-results-title">
+                  <div class="results-table-heading">
+                    <h3 id="pipe-results-title">Pipes</h3>
+                    <button id="back-to-pipes-summary" class="quiet-button" type="button" data-back-to-summary aria-controls="metrics">Back to Summary</button>
+                  </div>
+                  <div class="result-search">
+                    <input id="pipe-search" type="search" aria-label="Search pipes" aria-controls="pipe-results" placeholder="Search pipes">
+                    <span id="pipe-search-status" role="status"></span>
+                    <div class="result-selection-actions" role="group" aria-label="Pipe selection">
+                      <button id="select-all-pipe-rows" class="quiet-button" type="button" disabled>Select All</button>
+                      <button id="clear-pipe-row-selection" class="quiet-button" type="button" disabled>Clear Selection</button>
+                      <button id="edit-selected-pipe-rows" class="quiet-button" type="button" disabled>Edit selected</button>
+                      <button id="export-selected-pipe-csv" class="quiet-button" type="button" disabled>Export Selected CSV</button>
+                      <button id="export-filtered-pipe-csv" class="quiet-button" type="button" disabled>Export Filtered CSV</button>
+                      <label class="result-selected-filter"><input id="show-selected-pipe-rows" type="checkbox" aria-controls="pipe-results"> Show Selected Only</label>
+                    </div>
+                  </div>
+                  <div class="table-scroll" tabindex="0" role="region" aria-labelledby="pipe-results-title"><table id="pipe-results" aria-labelledby="pipe-results-title"></table></div>
+                </section>
+              </div>
+              <section id="pump-section" class="pump-results" data-result-panel="pump" aria-labelledby="pump-results-title" hidden>
+                <div class="results-table-heading">
+                  <h3 id="pump-results-title">Pump operating points</h3>
+                  <button class="quiet-button" type="button" data-back-to-summary aria-controls="metrics">Back to Summary</button>
+                </div>
+                <div class="table-scroll" tabindex="0" role="region" aria-labelledby="pump-results-title"><table id="pump-results" aria-labelledby="pump-results-title"></table></div>
+              </section>
+              <section id="prv-section" class="pump-results" data-result-panel="prv" aria-labelledby="prv-results-title" hidden>
+                <div class="results-table-heading">
+                  <h3 id="prv-results-title">Pressure-reducing valves</h3>
+                  <button class="quiet-button" type="button" data-back-to-summary aria-controls="metrics">Back to Summary</button>
+                </div>
+                <div class="table-scroll" tabindex="0" role="region" aria-labelledby="prv-results-title"><table id="prv-results" aria-labelledby="prv-results-title"></table></div>
+              </section>
+              <section id="bpv-section" class="pump-results" data-result-panel="bpv" aria-labelledby="bpv-results-title" hidden>
+                <div class="results-table-heading">
+                  <h3 id="bpv-results-title">Back-pressure valves</h3>
+                  <button class="quiet-button" type="button" data-back-to-summary aria-controls="metrics">Back to Summary</button>
+                </div>
+                <div class="table-scroll" tabindex="0" role="region" aria-labelledby="bpv-results-title"><table id="bpv-results" aria-labelledby="bpv-results-title"></table></div>
+              </section>
+              <section id="fcv-section" class="pump-results" data-result-panel="fcv" aria-labelledby="fcv-results-title" hidden>
+                <div class="results-table-heading">
+                  <h3 id="fcv-results-title">Flow control valves</h3>
+                  <button class="quiet-button" type="button" data-back-to-summary aria-controls="metrics">Back to Summary</button>
+                </div>
+                <div class="table-scroll" tabindex="0" role="region" aria-labelledby="fcv-results-title"><table id="fcv-results" aria-labelledby="fcv-results-title"></table></div>
+              </section>
+              <section id="orifice-section" class="pump-results" data-result-panel="orifice" aria-labelledby="orifice-results-title" hidden>
+                <div class="results-table-heading">
+                  <h3 id="orifice-results-title">Orifices</h3>
+                  <button class="quiet-button" type="button" data-back-to-summary aria-controls="metrics">Back to Summary</button>
+                </div>
+                <div class="table-scroll" tabindex="0" role="region" aria-labelledby="orifice-results-title"><table id="orifice-results" aria-labelledby="orifice-results-title"></table></div>
+              </section>
+              <section id="profile-section" class="pump-results" data-result-panel="profile" aria-labelledby="profile-results-title" hidden>
+                <div class="results-table-heading">
+                  <h3 id="profile-results-title">HGL / EGL profile</h3>
+                  <button class="quiet-button" type="button" data-back-to-summary aria-controls="metrics">Back to Summary</button>
+                </div>
+                <div class="fittings-add profile-controls">
+                  <label class="component-control">From <select id="profile-start" aria-label="Profile start node"></select></label>
+                  <label class="component-control">To <select id="profile-end" aria-label="Profile end node"></select></label>
+                </div>
+                <div id="profile-chart-host" class="profile-chart-host"></div>
+              </section>
+              <section id="diagnostics" class="diagnostics" aria-labelledby="diagnostics-heading" tabindex="-1">
+                <div class="diagnostics-heading">
+                  <h3 id="diagnostics-heading">Solver diagnostics</h3>
+                  <button id="back-to-results-summary" class="quiet-button" type="button" data-back-to-summary aria-controls="metrics">Back to Summary</button>
+                </div>
+                <p id="diagnostics-detail"></p>
+              </section>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </main>
+    <div id="element-actions-menu" class="element-actions-menu" role="menu" aria-label="Element actions" hidden></div>
+    <dialog id="riser-dialog" class="results-shortcuts riser-dialog" aria-labelledby="riser-title" aria-describedby="riser-help">
+      <form id="riser-form">
+        <h2 id="riser-title">Add Riser</h2>
+        <p id="riser-source"></p>
+        <label for="riser-height">Rise or drop</label>
+        <div class="input-box">
+          <input id="riser-height" type="number" step="any" required autofocus aria-describedby="riser-unit riser-help">
+          <span id="riser-unit" class="input-unit"></span>
+        </div>
+        <p id="riser-help">Enter a positive rise or a negative drop. The pipe length is the absolute height difference.</p>
+        <div class="riser-dialog-actions">
+          <button id="riser-cancel" class="button secondary" type="button">Cancel</button>
+          <button class="button primary" type="submit">Add riser</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="results-shortcuts" class="results-shortcuts" aria-labelledby="results-shortcuts-title">
+      <div class="shortcuts-heading">
+        <h2 id="results-shortcuts-title">Results keyboard shortcuts</h2>
+        <form method="dialog"><button class="button secondary" type="submit" autofocus>Close</button></form>
+      </div>
+      <p>Tab to a row ID to use these shortcuts. Press <kbd>Shift</kbd> + <kbd>F10</kbd> to open its context menu.</p>
+      <h3>Navigation</h3>
+      <dl>
+        <dt><kbd>↑</kbd> / <kbd>↓</kbd></dt><dd>Focus the previous or next visible row.</dd>
+        <dt><kbd>Home</kbd> / <kbd>End</kbd></dt><dd>Focus the first or last visible row.</dd>
+      </dl>
+      <h3>Selection</h3>
+      <dl>
+        <dt><kbd>Space</kbd></dt><dd>Toggle the focused row’s checkbox.</dd>
+        <dt><kbd>Shift</kbd> + <kbd>↑</kbd> / <kbd>↓</kbd></dt><dd>Extend the selection one visible row at a time.</dd>
+        <dt><kbd>Shift</kbd> + <kbd>Home</kbd> / <kbd>End</kbd></dt><dd>Extend to the first or last visible row with an enabled checkbox.</dd>
+        <dt><kbd>Ctrl</kbd> + <kbd>A</kbd> / <kbd>Cmd</kbd> + <kbd>A</kbd></dt><dd>Select all visible rows with enabled checkboxes.</dd>
+        <dt><kbd>Esc</kbd></dt><dd>Clear the selection and keep the filters.</dd>
+        <dt><kbd>Delete</kbd></dt><dd>Delete the selection from a selected row ID. Undo restores it.</dd>
+      </dl>
+      <h3>Inspection</h3>
+      <dl>
+        <dt><kbd>Enter</kbd></dt><dd>Open the focused row’s Properties.</dd>
+      </dl>
+    </dialog>
+  </body>
+</html>

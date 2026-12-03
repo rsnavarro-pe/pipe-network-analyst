@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "water": {"densityKgM3": 998, "kinematicViscosityM2s": 0.000001004},
+  "nodes": [
+    {"id": "N1", "type": "top-up-tank", "elevationM": 1, "liquidDepthM": 2.03, "surfacePressurePa": 0},
+    {"id": "Discharge", "type": "junction", "elevationM": 1, "demandM3s": 0},
+    {"id": "N2", "type": "junction", "elevationM": 1, "demandM3s": 0},
+    {"id": "N3", "type": "junction", "elevationM": 3.68, "demandM3s": 0},
+    {"id": "N4", "type": "reservoir", "headM": 3.7, "elevationM": 3.7}
+  ],
+  "pipes": [
+    {"id": "P1", "from": "Discharge", "to": "N2", "lengthM": 10, "diameterM": 0.0525, "roughnessM": 0.00004572},
+    {"id": "P2", "from": "N2", "to": "N3", "lengthM": 2.7, "diameterM": 0.0525, "roughnessM": 0.00004572, "minorLossK": 0.5},
+    {"id": "P3", "from": "N3", "to": "N4", "lengthM": 15, "diameterM": 0.0525, "roughnessM": 0.00004572, "minorLossK": 0.75}
+  ],
+  "pumps": [
+    {"id": "PU1", "from": "N1", "to": "Discharge", "inletElevationM": 1, "curve": [
+      {"flowM3s": 0, "headM": 8.2},
+      {"flowM3s": 0.002777777777777778, "headM": 7},
+      {"flowM3s": 0.005555555555555556, "headM": 4.86},
+      {"flowM3s": 0.008333333333333333, "headM": 2.2}
+    ]}
+  ]
+}

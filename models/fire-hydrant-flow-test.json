@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "water": {
+    "densityKgM3": 998.2,
+    "kinematicViscosityM2s": 0.000001004
+  },
+  "nodes": [
+    { "id": "R1", "type": "reservoir", "headM": 60 },
+    { "id": "H1", "type": "hydrant", "elevationM": 0, "demandM3s": 0, "fireFlowM3s": 0.0630902, "hydrantStatus": "closed" }
+  ],
+  "pipes": [
+    { "id": "P1", "from": "R1", "to": "H1", "lengthM": 300, "diameterM": 0.2, "roughnessM": 0.00026, "minorLossK": 0 }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "water": {
+    "densityKgM3": 1000,
+    "kinematicViscosityM2s": 0.000001004
+  },
+  "nodes": [
+    {
+      "id": "1",
+      "type": "junction",
+      "elevationM": 0,
+      "demandM3s": 0
+    },
+    {
+      "id": "2",
+      "type": "junction",
+      "elevationM": 0,
+      "demandM3s": 0
+    },
+    {
+      "id": "3",
+      "type": "junction",
+      "elevationM": 0,
+      "demandM3s": 0
+    },
+    {
+      "id": "5",
+      "type": "junction",
+      "elevationM": 0,
+      "demandM3s": 0
+    },
+    {
+      "id": "6",
+      "type": "junction",
+      "elevationM": 0,
+      "demandM3s": 0
+    },
+    {
+      "id": "4",
+      "type": "reservoir",
+      "headM": 6.096
+    },
+    {
+      "id": "7",
+      "type": "reservoir",
+      "headM": 15.24
+    }
+  ],
+  "pipes": [
+    {
+      "id": "Pipe_1",
+      "from": "2",
+      "to": "1",
+      "lengthM": 3.048,
+      "diameterM": 0.1016,
+      "roughnessM": 0.1016,
+      "minorLossK": 0
+    },
+    {
+      "id": "Pipe_2",
+      "from": "2",
+      "to": "3",
+      "lengthM": 3.048,
+      "diameterM": 0.1016,
+      "roughnessM": 0.1016,
+      "minorLossK": 0
+    },
+    {
+      "id": "Pipe_4",
+      "from": "3",
+      "to": "5",
+      "lengthM": 3.048,
+      "diameterM": 0.1016,
+      "roughnessM": 0.1016,
+      "minorLossK": 0
+    },
+    {
+      "id": "Pipe_5",
+      "from": "5",
+      "to": "6",
+      "lengthM": 3.048,
+      "diameterM": 0.1016,
+      "roughnessM": 0.1016,
+      "minorLossK": 0
+    },
+    {
+      "id": "Pipe_6",
+      "from": "6",
+      "to": "7",
+      "lengthM": 3.048,
+      "diameterM": 0.1016,
+      "roughnessM": 0.1016,
+      "minorLossK": 0
+    }
+  ],
+  "pumps": [
+    {
+      "id": "Pump_3",
+      "from": "4",
+      "to": "1",
+      "curve": [
+        {
+          "flowM3s": 0,
+          "headM": 36.576
+        },
+        {
+          "flowM3s": 0.01261803928,
+          "headM": 30.48
+        },
+        {
+          "flowM3s": 0.01892705892,
+          "headM": 24.384
+        }
+      ]
+    }
+  ]
+}

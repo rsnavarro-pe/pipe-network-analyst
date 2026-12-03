@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "water": {"densityKgM3": 998, "kinematicViscosityM2s": 0.000001004},
+  "fluidZones": [
+    {"id": "Oil1", "name": "Oil 1", "densityKgM3": 820, "kinematicViscosityM2s": 0.000030},
+    {"id": "Oil2", "name": "Oil 2", "densityKgM3": 880, "kinematicViscosityM2s": 0.000060},
+    {"id": "Blend", "name": "Oil mixture", "densityKgM3": 840, "kinematicViscosityM2s": 0.000040}
+  ],
+  "nodes": [
+    {"id": "N1", "type": "top-up-tank", "elevationM": 1.2, "liquidDepthM": 10, "surfacePressurePa": 0, "fluidZoneId": "Oil1"},
+    {"id": "N2", "type": "junction", "elevationM": 0, "demandM3s": 0, "fluidZoneId": "Oil1"},
+    {"id": "Oil1Out", "type": "junction", "elevationM": 0, "demandM3s": 0, "fluidZoneId": "Oil1"},
+    {"id": "N3", "type": "junction", "elevationM": 0, "demandM3s": 0, "fluidZoneId": "Oil1"},
+    {"id": "N4", "type": "junction", "elevationM": 0, "demandM3s": 0, "fluidZoneId": "Oil1"},
+    {"id": "N5", "type": "junction", "elevationM": 0, "demandM3s": 0, "fluidZoneId": "Blend"},
+    {"id": "N6", "type": "top-up-tank", "elevationM": 1.5, "liquidDepthM": 12, "surfacePressurePa": 0, "fluidZoneId": "Oil2"},
+    {"id": "N7", "type": "junction", "elevationM": 0, "demandM3s": 0, "fluidZoneId": "Oil2"},
+    {"id": "Oil2Out", "type": "junction", "elevationM": 0, "demandM3s": 0, "fluidZoneId": "Oil2"},
+    {"id": "N8", "type": "junction", "elevationM": 0, "demandM3s": 0, "fluidZoneId": "Oil2"},
+    {"id": "N9", "type": "junction", "elevationM": 0, "demandM3s": 0, "fluidZoneId": "Blend"},
+    {"id": "N10", "type": "top-up-tank", "elevationM": 6, "liquidDepthM": 5, "surfacePressurePa": 0, "fluidZoneId": "Blend"}
+  ],
+  "pipes": [
+    {"id": "P1", "from": "N1", "to": "N2", "lengthM": 1.2, "diameterM": 0.05, "roughnessM": 0.00004572, "fluidZoneId": "Oil1"},
+    {"id": "P2", "from": "Oil1Out", "to": "N3", "lengthM": 3, "diameterM": 0.05, "roughnessM": 0.00004572, "fluidZoneId": "Oil1"},
+    {"id": "P3", "from": "N3", "to": "N4", "lengthM": 6, "diameterM": 0.05, "roughnessM": 0.00004572, "fluidZoneId": "Oil1"},
+    {"id": "P4", "from": "N4", "to": "N5", "lengthM": 10, "diameterM": 0.05, "roughnessM": 0.00004572, "fluidZoneId": "Oil1"},
+    {"id": "P5", "from": "N6", "to": "N7", "lengthM": 1.5, "diameterM": 0.05, "roughnessM": 0.00004572, "fluidZoneId": "Oil2"},
+    {"id": "P6", "from": "Oil2Out", "to": "N8", "lengthM": 3, "diameterM": 0.05, "roughnessM": 0.00004572, "fluidZoneId": "Oil2"},
+    {"id": "P7", "from": "N8", "to": "N5", "lengthM": 6, "diameterM": 0.05, "roughnessM": 0.00004572, "fluidZoneId": "Oil2"},
+    {"id": "P8", "from": "N5", "to": "N9", "lengthM": 15, "diameterM": 0.05, "roughnessM": 0.00004572, "fluidZoneId": "Blend", "minorLossK": 28},
+    {"id": "P9", "from": "N9", "to": "N10", "lengthM": 6, "diameterM": 0.05, "roughnessM": 0.00004572, "fluidZoneId": "Blend"}
+  ],
+  "pumps": [
+    {"id": "PU1", "from": "N2", "to": "Oil1Out", "massFlowKgS": 1.3, "fluidZoneId": "Oil1"},
+    {"id": "PU2", "from": "N7", "to": "Oil2Out", "massFlowKgS": 0.7, "fluidZoneId": "Oil2"}
+  ]
+}

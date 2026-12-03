@@ -1,0 +1,533 @@
+{
+  "schemaVersion": 1,
+  "water": {
+    "densityKgM3": 1000,
+    "kinematicViscosityM2s": 0.000001004
+  },
+  "nodes": [
+    {
+      "id": "O-1",
+      "type": "junction",
+      "elevationM": 27.432000000000002,
+      "demandM3s": 0
+    },
+    {
+      "id": "2",
+      "type": "junction",
+      "elevationM": 33.528,
+      "demandM3s": 0.0000630901964
+    },
+    {
+      "id": "3",
+      "type": "junction",
+      "elevationM": 28.956000000000003,
+      "demandM3s": 0.0000630901964
+    },
+    {
+      "id": "4",
+      "type": "junction",
+      "elevationM": 32.004000000000005,
+      "demandM3s": 0.0001892705892
+    },
+    {
+      "id": "5",
+      "type": "junction",
+      "elevationM": 30.48,
+      "demandM3s": 0.0000630901964
+    },
+    {
+      "id": "6",
+      "type": "junction",
+      "elevationM": 31.3944,
+      "demandM3s": 0.0002208156874
+    },
+    {
+      "id": "7",
+      "type": "junction",
+      "elevationM": 29.5656,
+      "demandM3s": 0.0001892705892
+    },
+    {
+      "id": "8",
+      "type": "junction",
+      "elevationM": 31.3944,
+      "demandM3s": 0.0000946352946
+    },
+    {
+      "id": "9",
+      "type": "junction",
+      "elevationM": 32.6136,
+      "demandM3s": 0
+    },
+    {
+      "id": "10",
+      "type": "junction",
+      "elevationM": 34.1376,
+      "demandM3s": 0
+    },
+    {
+      "id": "11",
+      "type": "junction",
+      "elevationM": 35.052,
+      "demandM3s": 0.0000315450982
+    },
+    {
+      "id": "12",
+      "type": "junction",
+      "elevationM": 34.1376,
+      "demandM3s": 0.0000315450982
+    },
+    {
+      "id": "13",
+      "type": "junction",
+      "elevationM": 33.528,
+      "demandM3s": 0
+    },
+    {
+      "id": "14",
+      "type": "junction",
+      "elevationM": 36.576,
+      "demandM3s": 0
+    },
+    {
+      "id": "15",
+      "type": "junction",
+      "elevationM": 41.148,
+      "demandM3s": 0.0000157725491
+    },
+    {
+      "id": "16",
+      "type": "junction",
+      "elevationM": 39.624,
+      "demandM3s": 0.0000157725491
+    },
+    {
+      "id": "I-P",
+      "type": "junction",
+      "elevationM": 33.528,
+      "demandM3s": 0
+    },
+    {
+      "id": "J-17",
+      "type": "junction",
+      "elevationM": 0,
+      "demandM3s": 0
+    },
+    {
+      "id": "I-1",
+      "type": "junction",
+      "elevationM": 27.432000000000002,
+      "demandM3s": 0
+    },
+    {
+      "id": "O-P",
+      "type": "junction",
+      "elevationM": 33.528,
+      "demandM3s": 0
+    },
+    {
+      "id": "A",
+      "type": "reservoir",
+      "headM": 30.48
+    },
+    {
+      "id": "B",
+      "type": "reservoir",
+      "headM": 76.2
+    },
+    {
+      "id": "C",
+      "type": "reservoir",
+      "headM": 36.576
+    },
+    {
+      "id": "D",
+      "type": "reservoir",
+      "headM": 76.2
+    },
+    {
+      "id": "E",
+      "type": "reservoir",
+      "headM": 74.676
+    },
+    {
+      "id": "19",
+      "type": "reservoir",
+      "headM": 30.48
+    },
+    {
+      "id": "20",
+      "type": "reservoir",
+      "headM": 0
+    },
+    {
+      "id": "1",
+      "type": "top-up-tank",
+      "elevationM": 0,
+      "liquidDepthM": 74.676,
+      "surfacePressurePa": 0
+    },
+    {
+      "id": "17",
+      "type": "top-up-tank",
+      "elevationM": 0,
+      "liquidDepthM": 76.2,
+      "surfacePressurePa": 0
+    },
+    {
+      "id": "18",
+      "type": "top-up-tank",
+      "elevationM": 0,
+      "liquidDepthM": 76.2,
+      "surfacePressurePa": 0
+    }
+  ],
+  "pipes": [
+    {
+      "id": "Pipe_1",
+      "from": "A",
+      "to": "I-1",
+      "lengthM": 609.6,
+      "diameterM": 0.508,
+      "roughnessM": 0.508,
+      "minorLossK": 0
+    },
+    {
+      "id": "Pipe_2",
+      "from": "O-1",
+      "to": "2",
+      "lengthM": 243.84,
+      "diameterM": 0.4572,
+      "roughnessM": 0.4572,
+      "minorLossK": 0
+    },
+    {
+      "id": "Pipe_3",
+      "from": "2",
+      "to": "3",
+      "lengthM": 1524,
+      "diameterM": 0.4064,
+      "roughnessM": 0.4064,
+      "minorLossK": 0
+    },
+    {
+      "id": "Pipe_4",
+      "from": "B",
+      "to": "3",
+      "lengthM": 213.36,
+      "diameterM": 0.254,
+      "roughnessM": 0.254,
+      "minorLossK": 0
+    },
+    {
+      "id": "Pipe_5",
+      "from": "3",
+      "to": "4",
+      "lengthM": 1127.76,
+      "diameterM": 0.30479999999999996,
+      "roughnessM": 0.30479999999999996,
+      "minorLossK": 0
+    },
+    {
+      "id": "Pipe_6",
+      "from": "4",
+      "to": "5",
+      "lengthM": 1188.72,
+      "diameterM": 0.381,
+      "roughnessM": 0.381,
+      "minorLossK": 0
+    },
+    {
+      "id": "Pipe_7",
+      "from": "5",
+      "to": "O-P",
+      "lengthM": 182.88,
+      "diameterM": 0.4064,
+      "roughnessM": 0.4064,
+      "minorLossK": 0
+    },
+    {
+      "id": "Pipe_8",
+      "from": "6",
+      "to": "4",
+      "lengthM": 762,
+      "diameterM": 0.254,
+      "roughnessM": 0.254,
+      "minorLossK": 0
+    },
+    {
+      "id": "Pipe_9",
+      "from": "3",
+      "to": "7",
+      "lengthM": 944.88,
+      "diameterM": 0.254,
+      "roughnessM": 0.254,
+      "minorLossK": 0
+    },
+    {
+      "id": "Pipe_10",
+      "from": "2",
+      "to": "7",
+      "lengthM": 1676.4,
+      "diameterM": 0.381,
+      "roughnessM": 0.381,
+      "minorLossK": 0
+    },
+    {
+      "id": "Pipe_11",
+      "from": "6",
+      "to": "7",
+      "lengthM": 1127.76,
+      "diameterM": 0.30479999999999996,
+      "roughnessM": 0.30479999999999996,
+      "minorLossK": 0
+    },
+    {
+      "id": "Pipe_12",
+      "from": "6",
+      "to": "D",
+      "lengthM": 274.32,
+      "diameterM": 0.2032,
+      "roughnessM": 0.2032,
+      "minorLossK": 0
+    },
+    {
+      "id": "Pipe_13",
+      "from": "6",
+      "to": "5",
+      "lengthM": 883.9200000000001,
+      "diameterM": 0.30479999999999996,
+      "roughnessM": 0.30479999999999996,
+      "minorLossK": 0
+    },
+    {
+      "id": "Pipe_14",
+      "from": "5",
+      "to": "13",
+      "lengthM": 1371.6000000000001,
+      "diameterM": 0.381,
+      "roughnessM": 0.381,
+      "minorLossK": 0
+    },
+    {
+      "id": "Pipe_15",
+      "from": "13",
+      "to": "6",
+      "lengthM": 762,
+      "diameterM": 0.254,
+      "roughnessM": 0.254,
+      "minorLossK": 0
+    },
+    {
+      "id": "Pipe_16",
+      "from": "7",
+      "to": "8",
+      "lengthM": 822.96,
+      "diameterM": 0.254,
+      "roughnessM": 0.254,
+      "minorLossK": 0
+    },
+    {
+      "id": "Pipe_17",
+      "from": "10",
+      "to": "2",
+      "lengthM": 944.88,
+      "diameterM": 0.30479999999999996,
+      "roughnessM": 0.30479999999999996,
+      "minorLossK": 0
+    },
+    {
+      "id": "Pipe_18",
+      "from": "10",
+      "to": "9",
+      "lengthM": 579.12,
+      "diameterM": 0.30479999999999996,
+      "roughnessM": 0.30479999999999996,
+      "minorLossK": 0
+    },
+    {
+      "id": "Pipe_19",
+      "from": "11",
+      "to": "10",
+      "lengthM": 487.68,
+      "diameterM": 0.2032,
+      "roughnessM": 0.2032,
+      "minorLossK": 0
+    },
+    {
+      "id": "Pipe_20",
+      "from": "12",
+      "to": "11",
+      "lengthM": 457.20000000000005,
+      "diameterM": 0.15239999999999998,
+      "roughnessM": 0.15239999999999998,
+      "minorLossK": 0
+    },
+    {
+      "id": "21",
+      "from": "9",
+      "to": "12",
+      "lengthM": 502.92,
+      "diameterM": 0.2032,
+      "roughnessM": 0.2032,
+      "minorLossK": 0
+    },
+    {
+      "id": "22",
+      "from": "8",
+      "to": "9",
+      "lengthM": 883.9200000000001,
+      "diameterM": 0.2032,
+      "roughnessM": 0.2032,
+      "minorLossK": 0
+    },
+    {
+      "id": "23",
+      "from": "8",
+      "to": "J-17",
+      "lengthM": 354.8289576,
+      "diameterM": 0.30479999999999996,
+      "roughnessM": 0.30479999999999996,
+      "minorLossK": 7
+    },
+    {
+      "id": "24",
+      "from": "8",
+      "to": "13",
+      "lengthM": 944.88,
+      "diameterM": 0.30479999999999996,
+      "roughnessM": 0.30479999999999996,
+      "minorLossK": 0
+    },
+    {
+      "id": "25",
+      "from": "13",
+      "to": "14",
+      "lengthM": 487.68,
+      "diameterM": 0.2032,
+      "roughnessM": 0.2032,
+      "minorLossK": 0
+    },
+    {
+      "id": "26",
+      "from": "14",
+      "to": "16",
+      "lengthM": 533.4,
+      "diameterM": 0.15239999999999998,
+      "roughnessM": 0.15239999999999998,
+      "minorLossK": 0
+    },
+    {
+      "id": "27",
+      "from": "14",
+      "to": "15",
+      "lengthM": 457.20000000000005,
+      "diameterM": 0.15239999999999998,
+      "roughnessM": 0.15239999999999998,
+      "minorLossK": 0
+    },
+    {
+      "id": "28",
+      "from": "C",
+      "to": "I-P",
+      "lengthM": 457.20000000000005,
+      "diameterM": 0.4064,
+      "roughnessM": 0.4064,
+      "minorLossK": 0
+    },
+    {
+      "id": "P-29",
+      "from": "J-17",
+      "to": "E",
+      "lengthM": 224.2907376,
+      "diameterM": 0.30479999999999996,
+      "roughnessM": 0.30479999999999996,
+      "minorLossK": 0
+    },
+    {
+      "id": "29",
+      "from": "J-17",
+      "to": "1",
+      "lengthM": 224.2907376,
+      "diameterM": 0.30479999999999996,
+      "roughnessM": 0.30479999999999996,
+      "minorLossK": 0
+    },
+    {
+      "id": "30",
+      "from": "17",
+      "to": "6",
+      "lengthM": 274.32,
+      "diameterM": 0.2032,
+      "roughnessM": 0.2032,
+      "minorLossK": 0
+    },
+    {
+      "id": "31",
+      "from": "3",
+      "to": "18",
+      "lengthM": 213.36,
+      "diameterM": 0.254,
+      "roughnessM": 0.254,
+      "minorLossK": 0
+    },
+    {
+      "id": "32",
+      "from": "19",
+      "to": "I-1",
+      "lengthM": 609.6,
+      "diameterM": 0.508,
+      "roughnessM": 0.508,
+      "minorLossK": 0
+    },
+    {
+      "id": "33",
+      "from": "I-P",
+      "to": "20",
+      "lengthM": 457.20000000000005,
+      "diameterM": 0.4064,
+      "roughnessM": 0.4064,
+      "minorLossK": 0
+    }
+  ],
+  "pumps": [
+    {
+      "id": "Pump_1",
+      "from": "I-1",
+      "to": "O-1",
+      "curve": [
+        {
+          "flowM3s": 0.0003785411784,
+          "headM": 82.296
+        },
+        {
+          "flowM3s": 0.0005047215712,
+          "headM": 73.152
+        },
+        {
+          "flowM3s": 0.0006309019640000001,
+          "headM": 59.436
+        }
+      ]
+    },
+    {
+      "id": "P",
+      "from": "I-P",
+      "to": "O-P",
+      "curve": [
+        {
+          "flowM3s": 0.0005047215712,
+          "headM": 82.296
+        },
+        {
+          "flowM3s": 0.0006309019640000001,
+          "headM": 76.2
+        },
+        {
+          "flowM3s": 0.0008201725532,
+          "headM": 60.96
+        }
+      ]
+    }
+  ]
+}

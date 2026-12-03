@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "water": {"densityKgM3": 999.7, "kinematicViscosityM2s": 0.000001307},
+  "nodes": [
+    {"id": "High", "type": "reservoir", "headM": 100},
+    {"id": "Middle", "type": "reservoir", "headM": 85},
+    {"id": "Low", "type": "reservoir", "headM": 60},
+    {"id": "Junction", "type": "junction", "elevationM": 0, "demandM3s": 0.06}
+  ],
+  "pipes": [
+    {"id": "P1", "from": "High", "to": "Junction", "lengthM": 2000, "diameterM": 0.3, "roughnessM": 0.0005},
+    {"id": "P2", "from": "Middle", "to": "Junction", "lengthM": 1500, "diameterM": 0.25, "roughnessM": 0.0005},
+    {"id": "P3", "from": "Junction", "to": "Low", "lengthM": 3000, "diameterM": 0.25, "roughnessM": 0.0005}
+  ]
+}

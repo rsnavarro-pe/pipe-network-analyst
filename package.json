@@ -1,0 +1,24 @@
+{
+  "name": "pipe-network-solver",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "editor": "node web-server.mjs",
+    "build": "node scripts/build-public.mjs",
+    "solve": "node cli.mjs",
+    "test": "node --test && node benchmarks.mjs",
+    "test:browser": "playwright test",
+    "validate": "node benchmarks.mjs"
+  },
+  "dependencies": {
+    "epanet-js": "0.9.0",
+    "pdf-lib": "1.17.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2"
+  }
+}

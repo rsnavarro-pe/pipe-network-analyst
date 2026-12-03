@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "water": {"densityKgM3": 998.2, "kinematicViscosityM2s": 0.000001004},
+  "nodes": [
+    {"id": "Source", "type": "reservoir", "headM": 12},
+    {"id": "Outlet", "type": "junction", "elevationM": 5, "demandM3s": 0.0001}
+  ],
+  "pipes": [
+    {"id": "P1", "from": "Source", "to": "Outlet", "lengthM": 300, "diameterM": 0.1, "roughnessM": 0.0001}
+  ]
+}

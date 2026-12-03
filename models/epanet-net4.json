@@ -1,0 +1,201 @@
+{
+  "schemaVersion": 1,
+  "water": {
+    "densityKgM3": 1000,
+    "kinematicViscosityM2s": 0.000001004
+  },
+  "nodes": [
+    {
+      "id": "1",
+      "type": "junction",
+      "elevationM": 90,
+      "demandM3s": 0.025
+    },
+    {
+      "id": "2",
+      "type": "junction",
+      "elevationM": 90,
+      "demandM3s": 0.025
+    },
+    {
+      "id": "3",
+      "type": "junction",
+      "elevationM": 90,
+      "demandM3s": 0.025
+    },
+    {
+      "id": "4",
+      "type": "junction",
+      "elevationM": 88,
+      "demandM3s": 0.025
+    },
+    {
+      "id": "5",
+      "type": "junction",
+      "elevationM": 88,
+      "demandM3s": 0.025
+    },
+    {
+      "id": "6",
+      "type": "junction",
+      "elevationM": 88,
+      "demandM3s": 0.025
+    },
+    {
+      "id": "7",
+      "type": "junction",
+      "elevationM": 85,
+      "demandM3s": 0.025
+    },
+    {
+      "id": "8",
+      "type": "junction",
+      "elevationM": 85,
+      "demandM3s": 0.025
+    },
+    {
+      "id": "9",
+      "type": "junction",
+      "elevationM": 85,
+      "demandM3s": 0.075
+    },
+    {
+      "id": "R1",
+      "type": "reservoir",
+      "headM": 100
+    },
+    {
+      "id": "R2",
+      "type": "reservoir",
+      "headM": 105
+    }
+  ],
+  "pipes": [
+    {
+      "id": "P1",
+      "from": "R1",
+      "to": "1",
+      "lengthM": 1000,
+      "diameterM": 0.3,
+      "roughnessM": 0.13,
+      "minorLossK": 0
+    },
+    {
+      "id": "P2",
+      "from": "R2",
+      "to": "3",
+      "lengthM": 1000,
+      "diameterM": 0.3,
+      "roughnessM": 0.13,
+      "minorLossK": 0
+    },
+    {
+      "id": "P3",
+      "from": "2",
+      "to": "1",
+      "lengthM": 1000,
+      "diameterM": 0.3,
+      "roughnessM": 0.13,
+      "minorLossK": 0
+    },
+    {
+      "id": "P4",
+      "from": "1",
+      "to": "4",
+      "lengthM": 1000,
+      "diameterM": 0.3,
+      "roughnessM": 0.13,
+      "minorLossK": 0
+    },
+    {
+      "id": "P5",
+      "from": "3",
+      "to": "2",
+      "lengthM": 1000,
+      "diameterM": 0.3,
+      "roughnessM": 0.13,
+      "minorLossK": 0
+    },
+    {
+      "id": "P6",
+      "from": "2",
+      "to": "5",
+      "lengthM": 1000,
+      "diameterM": 0.3,
+      "roughnessM": 0.13,
+      "minorLossK": 0
+    },
+    {
+      "id": "P7",
+      "from": "3",
+      "to": "6",
+      "lengthM": 1000,
+      "diameterM": 0.3,
+      "roughnessM": 0.13,
+      "minorLossK": 0
+    },
+    {
+      "id": "P8",
+      "from": "5",
+      "to": "4",
+      "lengthM": 1000,
+      "diameterM": 0.25,
+      "roughnessM": 0.13,
+      "minorLossK": 0
+    },
+    {
+      "id": "P9",
+      "from": "4",
+      "to": "7",
+      "lengthM": 1000,
+      "diameterM": 0.25,
+      "roughnessM": 0.13,
+      "minorLossK": 0
+    },
+    {
+      "id": "P10",
+      "from": "6",
+      "to": "5",
+      "lengthM": 1000,
+      "diameterM": 0.25,
+      "roughnessM": 0.13,
+      "minorLossK": 0
+    },
+    {
+      "id": "P11",
+      "from": "5",
+      "to": "8",
+      "lengthM": 1000,
+      "diameterM": 0.25,
+      "roughnessM": 0.13,
+      "minorLossK": 0
+    },
+    {
+      "id": "P12",
+      "from": "6",
+      "to": "9",
+      "lengthM": 1000,
+      "diameterM": 0.25,
+      "roughnessM": 0.13,
+      "minorLossK": 0
+    },
+    {
+      "id": "P13",
+      "from": "8",
+      "to": "7",
+      "lengthM": 1000,
+      "diameterM": 0.2,
+      "roughnessM": 0.13,
+      "minorLossK": 0
+    },
+    {
+      "id": "P14",
+      "from": "9",
+      "to": "8",
+      "lengthM": 1000,
+      "diameterM": 0.2,
+      "roughnessM": 0.13,
+      "minorLossK": 0
+    }
+  ]
+}

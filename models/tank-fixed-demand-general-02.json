@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "water": {"densityKgM3":999,"kinematicViscosityM2s":0.000001139},
+  "nodes": [
+    {"id":"Supply","type":"top-up-tank","elevationM":0,"liquidDepthM":6.5,"surfacePressurePa":0},
+    {"id":"N2","type":"junction","elevationM":0,"demandM3s":0.065918305}
+  ],
+  "pipes": [
+    {"id":"P1","from":"Supply","to":"N2","lengthM":300,"diameterM":0.2027,"roughnessM":0.00004572}
+  ]
+}

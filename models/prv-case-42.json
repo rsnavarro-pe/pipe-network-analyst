@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "water": {"densityKgM3": 998, "kinematicViscosityM2s": 0.000001004},
+  "nodes": [
+    {"id": "N1", "type": "junction", "elevationM": 0, "demandM3s": 0.03},
+    {"id": "N2", "type": "junction", "elevationM": 0, "demandM3s": 0.08},
+    {"id": "N3", "type": "junction", "elevationM": 0, "demandM3s": 0.05},
+    {"id": "N4", "type": "junction", "elevationM": 0, "demandM3s": 0},
+    {"id": "N5", "type": "junction", "elevationM": 0, "demandM3s": 0.1},
+    {"id": "N6", "type": "reservoir", "headM": 170},
+    {"id": "N7", "type": "reservoir", "headM": 200},
+    {"id": "N8", "type": "junction", "elevationM": 0, "demandM3s": 0},
+    {"id": "N9", "type": "junction", "elevationM": 0, "demandM3s": 0},
+    {"id": "N10", "type": "junction", "elevationM": 0, "demandM3s": 0},
+    {"id": "N11", "type": "junction", "elevationM": 0, "demandM3s": 0}
+  ],
+  "pipes": [
+    {"id": "P1", "from": "N11", "to": "N2", "lengthM": 500, "diameterM": 0.2, "roughnessM": 0.0000096936183628},
+    {"id": "P2", "from": "N3", "to": "N2", "lengthM": 300, "diameterM": 0.2, "roughnessM": 0.000044571355893},
+    {"id": "P3", "from": "N4", "to": "N3", "lengthM": 500, "diameterM": 0.2, "roughnessM": 0.0000096936183628, "minorLossK": 2},
+    {"id": "P4", "from": "N4", "to": "N1", "lengthM": 300, "diameterM": 0.2, "roughnessM": 0.000011174899983},
+    {"id": "P5", "from": "N2", "to": "N9", "lengthM": 200, "diameterM": 0.2, "roughnessM": 0.000026096083167},
+    {"id": "P6", "from": "N3", "to": "N5", "lengthM": 500, "diameterM": 0.2, "roughnessM": 0.000016826994477},
+    {"id": "P7", "from": "N10", "to": "N1", "lengthM": 300, "diameterM": 0.25, "roughnessM": 0.00043300151176, "minorLossK": 10},
+    {"id": "P8", "from": "N7", "to": "N4", "lengthM": 300, "diameterM": 0.25, "roughnessM": 0.0000093616059091, "minorLossK": 10},
+    {"id": "P9", "from": "N8", "to": "N5", "lengthM": 400, "diameterM": 0.2, "roughnessM": 0.000026096083167}
+  ],
+  "pumps": [
+    {"id": "PU1", "from": "N6", "to": "N10", "curve": [
+      {"flowM3s": 0.025, "headM": 12},
+      {"flowM3s": 0.03, "headM": 11.611111111},
+      {"flowM3s": 0.04, "headM": 10.5},
+      {"flowM3s": 0.05, "headM": 8.944444444},
+      {"flowM3s": 0.055, "headM": 8},
+      {"flowM3s": 0.06, "headM": 6.944444444},
+      {"flowM3s": 0.065, "headM": 5.777777778},
+      {"flowM3s": 0.07, "headM": 4.5},
+      {"flowM3s": 0.075, "headM": 3.111111111}
+    ]},
+    {"id": "PU2", "from": "N1", "to": "N11", "curve": [
+      {"flowM3s": 0.06, "headM": 4},
+      {"flowM3s": 0.07, "headM": 3.944444444},
+      {"flowM3s": 0.08, "headM": 3.877777778},
+      {"flowM3s": 0.09, "headM": 3.8},
+      {"flowM3s": 0.1, "headM": 3.711111111},
+      {"flowM3s": 0.11, "headM": 3.611111111},
+      {"flowM3s": 0.12, "headM": 3.5},
+      {"flowM3s": 0.13, "headM": 3.377777778}
+    ]}
+  ],
+  "prvs": [
+    {"id": "PRV1", "from": "N9", "to": "N8", "diameterM": 0.2, "setPressurePa": 1458268.4682999998}
+  ]
+}

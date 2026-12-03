@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "water": {"densityKgM3": 999.1, "kinematicViscosityM2s": 0.000001059094656},
+  "nodes": [
+    {"id": "Supply", "type": "reservoir", "headM": 411.48},
+    {"id": "Header", "type": "junction", "elevationM": 411.48, "demandM3s": 0},
+    {"id": "Receiving", "type": "reservoir", "headM": 434.34}
+  ],
+  "pipes": [
+    {"id": "P1", "from": "Header", "to": "Receiving", "lengthM": 1828.8, "diameterM": 0.4572, "roughnessM": 0.000381}
+  ],
+  "pumps": [
+    {"id": "PU1", "from": "Supply", "to": "Header", "curve": [
+      {"flowM3s": 0.1892705892, "headM": 61.2799472635},
+      {"flowM3s": 0.19557960884, "headM": 57.9427036427},
+      {"flowM3s": 0.20188862848, "headM": 54.2653539852},
+      {"flowM3s": 0.20819764812, "headM": 50.2478982909},
+      {"flowM3s": 0.21450666776, "headM": 45.8903365598},
+      {"flowM3s": 0.2208156874, "headM": 41.192668792}
+    ]},
+    {"id": "PU2", "from": "Supply", "to": "Header", "curve": [
+      {"flowM3s": 0.1892705892, "headM": 61.2799472635},
+      {"flowM3s": 0.19557960884, "headM": 57.9427036427},
+      {"flowM3s": 0.20188862848, "headM": 54.2653539852},
+      {"flowM3s": 0.20819764812, "headM": 50.2478982909},
+      {"flowM3s": 0.21450666776, "headM": 45.8903365598},
+      {"flowM3s": 0.2208156874, "headM": 41.192668792}
+    ]}
+  ]
+}

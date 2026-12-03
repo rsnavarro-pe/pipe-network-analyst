@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "water": {"densityKgM3": 999.7, "kinematicViscosityM2s": 0.000001307},
+  "nodes": [
+    {"id": "N1", "type": "reservoir", "headM": 152.4},
+    {"id": "N2", "type": "junction", "elevationM": 106.68, "demandM3s": 0.014158423296000002},
+    {"id": "N3", "type": "junction", "elevationM": 106.68, "demandM3s": 0.0099108963072},
+    {"id": "N4", "type": "junction", "elevationM": 106.68, "demandM3s": 0.014158423296000002},
+    {"id": "N5", "type": "junction", "elevationM": 106.68, "demandM3s": 0.014158423296000002},
+    {"id": "N6", "type": "junction", "elevationM": 106.68, "demandM3s": 0.007079211648000001}
+  ],
+  "pipes": [
+    {"id": "P1", "from": "N1", "to": "N2", "lengthM": 457.2, "diameterM": 0.2032, "roughnessM": 0.000127},
+    {"id": "P2", "from": "N2", "to": "N3", "lengthM": 304.8, "diameterM": 0.1524, "roughnessM": 0.000127},
+    {"id": "P3", "from": "N3", "to": "N4", "lengthM": 457.2, "diameterM": 0.1524, "roughnessM": 0.000127},
+    {"id": "P4", "from": "N2", "to": "N5", "lengthM": 457.2, "diameterM": 0.1524, "roughnessM": 0.000127},
+    {"id": "P5", "from": "N5", "to": "N4", "lengthM": 457.2, "diameterM": 0.1524, "roughnessM": 0.000127},
+    {"id": "P6", "from": "N4", "to": "N6", "lengthM": 365.76, "diameterM": 0.1016, "roughnessM": 0.000127}
+  ]
+}
