@@ -12,6 +12,15 @@
         <ul id="command-palette-list" class="command-palette-list" role="listbox"></ul>
       </div>
     </dialog>
+    <div id="node-context-menu" class="node-context-menu" role="menu" hidden>
+      <div class="context-menu-title">Change node type to…</div>
+      <button type="button" role="menuitem" data-morph-type="junction">Junction</button>
+      <button type="button" role="menuitem" data-morph-type="hydrant">Fire Hydrant</button>
+      <button type="button" role="menuitem" data-morph-type="reservoir">Reservoir</button>
+      <button type="button" role="menuitem" data-morph-type="top-up-tank">Top-Up Tank</button>
+      <button type="button" role="menuitem" data-morph-type="pressurized-tank">Pressurized Tank</button>
+      <button type="button" role="menuitem" data-morph-type="fire-sprinkler">Fire Sprinkler</button>
+    </div>
     <script type="module" src="/editor.mjs"></script>
   </head>
   <body>

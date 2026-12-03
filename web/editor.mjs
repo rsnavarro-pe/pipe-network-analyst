@@ -5779,6 +5779,48 @@ document.addEventListener('keydown', (event) => {
 });
 restoreCanvasPreferences();
 
+const nodeContextMenu = byId('node-context-menu');
+let contextMenuNodeId = null;
+
+function morphNodeType(nodeId, newType) {
+  const node = state.model?.nodes.find((n) => n.id === nodeId);
+  if (!node || node.type === newType) return;
+  const elev = Number.isFinite(node.elevationM) ? node.elevationM : 0;
+  const defaults = structuredClone(nodeDefaults[newType] ?? {});
+  const next = { id: node.id, type: newType, ...defaults };
+  if ('elevationM' in next) next.elevationM = elev;
+  if ('demandM3s' in next && Number.isFinite(node.demandM3s)) next.demandM3s = node.demandM3s;
+  if (newType === 'reservoir') next.headM = elev + 30.48;
+  if (node.fluidZoneId && newType !== 'fire-sprinkler') next.fluidZoneId = node.fluidZoneId;
+  const idx = state.model.nodes.indexOf(node);
+  state.model.nodes[idx] = next;
+  markEdited();
+  selectElement(node.id);
+  drawMap();
+  solve();
+}
+
+map.addEventListener('contextmenu', (event) => {
+  const btn = event.target.closest('.node-label');
+  if (!btn || !nodeContextMenu) return;
+  event.preventDefault();
+  contextMenuNodeId = btn.dataset.element;
+  nodeContextMenu.style.left = `${Math.min(event.clientX, window.innerWidth - 200)}px`;
+  nodeContextMenu.style.top = `${Math.min(event.clientY, window.innerHeight - 220)}px`;
+  nodeContextMenu.hidden = false;
+});
+
+nodeContextMenu?.addEventListener('click', (event) => {
+  const item = event.target.closest('[data-morph-type]');
+  if (!item || !contextMenuNodeId) return;
+  morphNodeType(contextMenuNodeId, item.dataset.morphType);
+  nodeContextMenu.hidden = true;
+});
+
+document.addEventListener('click', (event) => {
+  if (nodeContextMenu && !nodeContextMenu.contains(event.target)) nodeContextMenu.hidden = true;
+});
+
 try {
   const [sixRes, net1Res] = await Promise.all([fetch('/api/example'), fetch('/api/example/epanet-net1')]);
   if (sixRes.ok) state.example = await sixRes.json();
