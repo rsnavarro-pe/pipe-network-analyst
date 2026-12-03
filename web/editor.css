@@ -507,7 +507,13 @@ table, td, th, dd, .fitting-subtotal { font-variant-numeric: tabular-nums; }
 .blueprint-range span { display: flex; justify-content: space-between; font-variant-numeric: tabular-nums; }
 .blueprint-range input[type="range"] { width: 100%; accent-color: var(--teal); }
 .blueprint-image { pointer-events: none; }
+.node-label[data-node-type="reservoir"] .map-symbol { color: #0b6b8a; }
+.node-label[data-node-type="top-up-tank"] .map-symbol,
+.node-label[data-node-type="pressurized-tank"] .map-symbol { color: #006d5b; }
 .node-label[data-node-type="hydrant"] .map-symbol { color: #b83227; }
+.map-legend [data-icon="reservoir"] .ui-icon { color: #0b6b8a; }
+.map-legend [data-icon="top-up-tank"] .ui-icon { color: #006d5b; }
+.map-legend [data-icon="hydrant"] .ui-icon { color: #b83227; }
 .node-label[data-node-type="hydrant"].flowing .map-symbol { color: #d9381e; filter: drop-shadow(0 0 4px rgba(217, 56, 30, 0.55)); }
 .hydrant-switch-wrap { margin-bottom: 11px; }
 .hydrant-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-top: 6px; padding: 3px; background: #eef3f4; border: 1px solid var(--border); border-radius: 7px; }
