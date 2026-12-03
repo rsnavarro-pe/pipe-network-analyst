@@ -5777,11 +5777,13 @@ document.addEventListener('keydown', (event) => {
 restoreCanvasPreferences();
 
 try {
-  const response = await fetch('/api/example');
-  if (response.ok) state.example = await response.json();
+  const [sixRes, net1Res] = await Promise.all([fetch('/api/example'), fetch('/api/example/epanet-net1')]);
+  if (sixRes.ok) state.example = await sixRes.json();
+  if (!net1Res.ok) throw new Error('Could not load EPANET Net1.');
+  const net1Model = await net1Res.json();
   state.units = 'us';
   unitSystem.value = 'us';
-  await loadWorkedExample('epanet-net1');
+  loadWorkedExample(net1Model, { ...workedExamples['epanet-net1'], displayUnits: 'us' }, true);
 } catch (error) {
   loadModel(projectFile('Untitled network', blankModel(), {}, state.units));
   setFileStatus(error.message, true);
