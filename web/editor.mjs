@@ -5794,6 +5794,12 @@ function morphNodeType(nodeId, newType) {
   if (node.fluidZoneId && newType !== 'fire-sprinkler') next.fluidZoneId = node.fluidZoneId;
   const idx = state.model.nodes.indexOf(node);
   state.model.nodes[idx] = next;
+  const btn = mapButtons.get(node.id);
+  if (btn) {
+    btn.className = `map-button node-label ${newType}`;
+    const sym = btn.querySelector('.map-symbol');
+    if (sym) sym.replaceChildren(icon(newType));
+  }
   markEdited();
   selectElement(node.id);
   drawMap();

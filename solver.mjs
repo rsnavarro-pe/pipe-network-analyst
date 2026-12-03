@@ -586,10 +586,14 @@ export async function analyzeFireFlow(input, {
 } = {}) {
   const excluded = new Set(excludeNodeIds);
   const baseInput = structuredClone(input);
+  for (const p of baseInput.pumps ?? []) excluded.add(p.from);
   for (const n of baseInput.nodes) {
     if (n.type === 'hydrant') n.hydrantStatus = 'closed';
   }
   const baseline = await solveNetwork(baseInput);
+  for (const n of baseline.nodes) {
+    if (n.pressureGaugePa < minResidualPa && n.id !== targetNodeId) excluded.add(n.id);
+  }
   const hydrants = baseInput.nodes.filter((n) => n.type === 'hydrant');
   const candidates = targetNodeId
     ? baseInput.nodes.filter((n) => (n.type === 'hydrant' || n.type === 'junction') && n.id === targetNodeId)
