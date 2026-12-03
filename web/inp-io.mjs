@@ -196,7 +196,7 @@ export function importModelFromInp(text, fallbackName = 'Imported EPANET Network
   const prvs = [];
   const bpvs = [];
   const fcvs = [];
-  const pressToPa = isSI ? lenToM * 1000 * G : 6894.757293168;
+  const pressToPa = isUS ? 6894.757293168 : 1000 * G;
   for (const line of sections.get('VALVES') ?? []) {
     const [rawId, rawFrom, rawTo, diam, vtype, setting, minor = '0'] = line.split(/\s+/);
     const kind = vtype?.toUpperCase();
