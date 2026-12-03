@@ -47,6 +47,7 @@
       <nav id="module-nav" class="module-nav" aria-label="Analysis modules">
         <button type="button" class="module-pill" data-module="modeler" aria-pressed="true">Modeler</button>
         <button type="button" class="module-pill" data-module="profile" aria-pressed="false">HGL / EGL Profile</button>
+        <button type="button" class="module-pill" data-module="fire-flow" aria-pressed="false">Fire Flow</button>
         <span class="module-sep" aria-hidden="true"></span>
         <button type="button" class="module-pill secondary" id="open-command-palette" title="Quick jump to any node, pipe, module, or example (Cmd/Ctrl+K)">⌘K Palette</button>
       </nav>
@@ -421,6 +422,36 @@
                   <label class="component-control">To <select id="profile-end" aria-label="Profile end node"></select></label>
                 </div>
                 <div id="profile-chart-host" class="profile-chart-host"></div>
+              </section>
+              <section id="fire-flow-section" class="pump-results" data-result-panel="fire-flow" aria-labelledby="fire-flow-results-title" hidden>
+                <div class="results-table-heading">
+                  <h3 id="fire-flow-results-title">Automated Fire Flow Analysis</h3>
+                  <button class="quiet-button" type="button" data-back-to-summary aria-controls="metrics">Back to Summary</button>
+                </div>
+                <div class="fittings-add">
+                  <label class="component-control">Target
+                    <select id="ff-target-node"></select>
+                  </label>
+                  <label class="component-control">Min residual (<span id="ff-pressure-unit">psi</span>)
+                    <input id="ff-min-pressure" type="number" min="0" step="any" value="20">
+                  </label>
+                  <label class="component-control">Needed flow (<span id="ff-flow-unit">US gpm</span>)
+                    <input id="ff-req-flow" type="number" min="0" step="any" value="500">
+                  </label>
+                  <label class="component-control" title="Comma-separated junction IDs (e.g. pump suction nodes like J-252) to exclude from the minimum system pressure check">Exclude nodes
+                    <input id="ff-exclude-nodes" type="text" placeholder="e.g. J-252">
+                  </label>
+                </div>
+                <div class="fittings-add">
+                  <button id="run-fire-flow" type="button" class="button primary">Run Fire Flow</button>
+                  <button id="ff-apply-canvas" type="button" class="quiet-button" hidden>Apply Flow to Canvas</button>
+                  <button id="export-fire-flow-csv" type="button" class="quiet-button" disabled>Export Fire Flow CSV</button>
+                </div>
+                <p id="fire-flow-status" class="element-detail">Computes maximum available fire flow at each hydrant or junction while maintaining minimum residual pressure.</p>
+                <div id="fire-flow-chart" class="profile-chart-wrap" hidden></div>
+                <div class="table-scroll" tabindex="0" role="region" aria-labelledby="fire-flow-results-title">
+                  <table id="fire-flow-table" aria-labelledby="fire-flow-results-title"></table>
+                </div>
               </section>
               <section id="diagnostics" class="diagnostics" aria-labelledby="diagnostics-heading" tabindex="-1">
                 <div class="diagnostics-heading">

@@ -123,7 +123,11 @@ export function importModelFromInp(text, fallbackName = 'Imported EPANET Network
   const nodes = [];
   for (const line of sections.get('JUNCTIONS') ?? []) {
     const [rawId, elev = '0', demand = '0'] = line.split(/\s+/);
-    nodes.push({ id: mapNodeId(rawId), type: 'junction', elevationM: Number(elev) * lenToM, demandM3s: Number(demand) * flowToM3s });
+    const id = mapNodeId(rawId);
+    const isHydrant = /^(?:FH|H)-/i.test(rawId);
+    nodes.push(isHydrant
+      ? { id, type: 'hydrant', elevationM: Number(elev) * lenToM, demandM3s: Number(demand) * flowToM3s, fireFlowM3s: 500 * (0.003785411784 / 60), hydrantStatus: 'closed' }
+      : { id, type: 'junction', elevationM: Number(elev) * lenToM, demandM3s: Number(demand) * flowToM3s });
   }
   for (const line of sections.get('RESERVOIRS') ?? []) {
     const [rawId, head = '0'] = line.split(/\s+/);

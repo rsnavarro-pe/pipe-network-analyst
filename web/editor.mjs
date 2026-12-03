@@ -3878,7 +3878,8 @@ function renderFireFlowPanel() {
     const minResidualPa = Number(byId('ff-min-pressure').value) / pScale;
     const requiredFlowM3s = Number(byId('ff-req-flow').value) / qScale;
     const sel = targetSelect?.value || '__all__';
-    const options = { minResidualPa, requiredFlowM3s };
+    const excludeNodeIds = (byId('ff-exclude-nodes')?.value || '').split(',').map((s) => s.trim()).filter(Boolean);
+    const options = { minResidualPa, requiredFlowM3s, excludeNodeIds };
     if (sel === '__hydrants__') options.scope = 'hydrants';
     else if (sel === '__all__') options.scope = 'all';
     else options.targetNodeId = sel;
@@ -4181,6 +4182,7 @@ function renderResults() {
   const showSizedDiameter = orifices.some(({ requiredDiameterM }) => requiredDiameterM !== undefined);
   byId('orifice-section').hidden = !orifices.length;
   renderProfilePanel(result);
+  renderFireFlowPanel();
   if (orifices.length) {
     populateTable(byId('orifice-results'), [
       'Orifice', 'From → To', ...(zoned ? ['Fluid zone'] : []), `Flow (${unitLabel('flow')})`,
@@ -5713,6 +5715,7 @@ function buildCommandItems() {
     { label: 'Fit to View', badge: 'View', run: () => fitButton?.click() },
     { label: 'Modeler (Properties)', badge: 'Module', run: () => document.querySelector('#module-nav [data-module="modeler"]')?.click() },
     { label: 'HGL / EGL Profile', badge: 'Module', run: () => document.querySelector('#module-nav [data-module="profile"]')?.click() },
+    { label: 'Fire Flow Analysis', badge: 'Module', run: () => document.querySelector('#module-nav [data-module="fire-flow"]')?.click() },
     { label: 'Open File (.json / .inp)', badge: 'File', run: () => openButton?.click() },
     { label: 'Save as .json', badge: 'File', run: () => saveButton?.click() },
     { label: 'Save as .inp', badge: 'File', run: () => byId('save-inp')?.click() },

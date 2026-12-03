@@ -579,10 +579,12 @@ export function nfpa291Class(flowM3s) {
 
 export async function analyzeFireFlow(input, {
   minResidualPa = 20 * 6894.757293168,
-  requiredFlowM3s = 1000 * 0.003785411784 / 60,
+  requiredFlowM3s = 500 * 0.003785411784 / 60,
   targetNodeId = null,
   scope = 'auto',
+  excludeNodeIds = [],
 } = {}) {
+  const excluded = new Set(excludeNodeIds);
   const baseInput = structuredClone(input);
   for (const n of baseInput.nodes) {
     if (n.type === 'hydrant') n.hydrantStatus = 'closed';
@@ -603,7 +605,7 @@ export async function analyzeFireFlow(input, {
       let minP = Infinity;
       let minId = j.id;
       for (const n of res.nodes) {
-        if ((n.type === 'junction' || n.type === 'hydrant' || n.type === 'fire-sprinkler') && n.pressureGaugePa < minP) {
+        if (!excluded.has(n.id) && (n.type === 'junction' || n.type === 'hydrant' || n.type === 'fire-sprinkler') && n.pressureGaugePa < minP) {
           minP = n.pressureGaugePa;
           minId = n.id;
         }
