@@ -5062,10 +5062,14 @@ const workedExamples = {
     layout: importedLayouts[slug] ?? {},
     summary,
     exercise: 'Inspect nodal pressures, pipe velocities, and the HGL / EGL Profile from the top bar.',
-    readings: ({ nodes, pipes }) => [
-      ['Nodes', nodes.length, 'count'],
-      ['Pipes', pipes.length, 'count'],
-    ],
+    readings: ({ nodes, pipes }) => {
+      const j = nodes.find((n) => n.type === 'junction');
+      const p = pipes[0];
+      return [
+        ...(j ? [[`Node ${j.id} pressure`, j.pressureGaugePa, 'pressure']] : []),
+        ...(p ? [[`Pipe ${p.id} flow`, p.flowM3s, 'flow']] : []),
+      ].filter(([, value]) => Number.isFinite(value));
+    },
   }])),
   'fire-hydrant-flow-test': {
     name: 'Fire Hydrant Flow Test (NFPA 291)', selected: 'H1',

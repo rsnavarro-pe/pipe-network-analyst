@@ -45,5 +45,12 @@ test('All toolbar menus, popovers, and buttons open visibly without console/page
   await page.locator('#worked-close').click();
   await expect(page.locator('#worked-example')).toBeHidden();
 
+  // Verify all 8 imported EPANET / KYPIPE examples load and solve cleanly
+  for (const slug of ['epanet-net1', 'epanet-net2', 'epanet-net3', 'epanet-net4', 'demo-1', 'kypipe-example-2', 'kypipe-example-5', 'kypipe-example-8']) {
+    await page.locator('#examples > summary').click();
+    await page.locator(`#examples [data-worked="${slug}"]`).click();
+    await expect(page.locator('#status-chip')).toHaveText(/Solved|warning|out of range/i);
+  }
+
   expect(errors).toEqual([]);
 });
