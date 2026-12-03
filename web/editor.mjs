@@ -5778,9 +5778,10 @@ restoreCanvasPreferences();
 
 try {
   const response = await fetch('/api/example');
-  if (!response.ok) throw new Error('Could not load the six-pipe example.');
-  state.example = await response.json();
-  loadExample();
+  if (response.ok) state.example = await response.json();
+  state.units = 'us';
+  unitSystem.value = 'us';
+  await loadWorkedExample('epanet-net1');
 } catch (error) {
   loadModel(projectFile('Untitled network', blankModel(), {}, state.units));
   setFileStatus(error.message, true);
