@@ -135,20 +135,22 @@ h1, h2, h3, p { margin: 0; }
 .map-button.node-label { z-index: 1; }
 .map-button.pipe-label:has(.map-symbol) { z-index: 2; }
 .map-button.node-label:not(.junction) { z-index: 3; }
-.map-symbol { position: relative; display: grid; place-items: center; width: 20px; height: 20px; border: 1.5px solid #466771;
-  border-radius: 4px; background: #fff; color: #315862; transition: transform var(--dur-ui) var(--ease-out), background-color var(--dur-ui) var(--ease-out), border-color var(--dur-ui) var(--ease-out); }
+.map-symbol { position: relative; display: grid; place-items: center; width: 26px; height: 26px; border: 1.8px solid #466771;
+  border-radius: 7px; background: #fff; color: #173a42; box-shadow: 0 1px 3px rgba(15, 32, 39, 0.14); transition: transform var(--dur-ui) var(--ease-out), background-color var(--dur-ui) var(--ease-out), border-color var(--dur-ui) var(--ease-out); }
 .node-label .map-symbol::after { content: ''; position: absolute; inset: -5px; border-radius: 50%; }
-.map-symbol .ui-icon { width: 14px; height: 14px; }
-.junction .map-symbol { width: 13px; height: 13px; border: 2px solid #315862; border-radius: 50%; }
+.map-symbol .ui-icon { width: 18px; height: 18px; stroke-width: 2; }
+.junction .map-symbol { width: 12px; height: 12px; border: 2px solid #1f4b56; background: #fff; border-radius: 50%; box-shadow: 0 1px 2px rgba(15,32,39,0.16); }
 .map-button:is(.hovered, :hover, :focus-visible) .map-symbol { transform: scale(1.15); }
-.reservoir .map-symbol { border-color: #356b81; background: #e6f2f6; }
-.top-up-tank .map-symbol { border-color: #39847e; background: #e8f5ef; border-radius: 6px; }
-.pressurized-tank .map-symbol { color: #22597c; border-color: #4b839d; background: #e6f2fa; border-radius: 5px; }
+.reservoir .map-symbol { color: #0b6b8a; border-color: #0b6b8a; background: #e0f2f8; border-radius: 6px; }
+.top-up-tank .map-symbol { color: #006d5b; border-color: #006d5b; background: #e0f4ee; border-radius: 6px; }
+.pressurized-tank .map-symbol { color: #1d5785; border-color: #1d5785; background: #e3f0fb; border-radius: 6px; }
+.hydrant .map-symbol { color: #b83227; border-color: #b83227; background: #fdecea; border-radius: 50%; }
+.hydrant.flowing .map-symbol { color: #fff; background: #d9381e; border-color: #9e2114; box-shadow: 0 0 0 3px rgba(217, 56, 30, 0.28); }
 .fire-sprinkler .map-symbol { color: #964322; border-color: #b9826b; background: #fff1e9; }
-.pump-label .map-symbol { color: #53396f; background: #f5effa; border-color: #a58dbb; }
-.prv-label .map-symbol { color: #774313; background: #fff1dd; border-color: #c69b5d; }
-.bpv-label .map-symbol { color: #315381; background: #eaf2fd; border-color: #8ca8cc; }
-.fcv-label .map-symbol { color: #3e6121; background: #eef5e5; border-color: #9db38a; }
+.pump-label .map-symbol { color: #5b2d86; background: #f3eafc; border-color: #7c4db0; border-radius: 50%; }
+.prv-label .map-symbol { color: #8c4b00; background: #fff0d6; border-color: #c97b1e; }
+.bpv-label .map-symbol { color: #1f4f8a; background: #e6f0fc; border-color: #4f7ec0; }
+.fcv-label .map-symbol { color: #2f6118; background: #eaf5e1; border-color: #5b913f; }
 .orifice-label .map-symbol { color: #85334c; background: #f9edf2; border-color: #c88fa4; }
 .map-caption { position: absolute; width: max-content; max-width: 112px; overflow: hidden; text-overflow: ellipsis;
   border-radius: 3px; padding: 2px 4px; background: #f7fafb; color: #3b555d; white-space: nowrap;
