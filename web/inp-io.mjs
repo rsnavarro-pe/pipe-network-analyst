@@ -196,12 +196,16 @@ export function importModelFromInp(text, fallbackName = 'Imported EPANET Network
   const prvs = [];
   const bpvs = [];
   const fcvs = [];
+  const pressToPa = isSI ? lenToM * 1000 * G : 6894.757293168;
   for (const line of sections.get('VALVES') ?? []) {
-    const [id, from, to, diam, vtype, setting, minor = '0'] = line.split(/\s+/);
+    const [rawId, rawFrom, rawTo, diam, vtype, setting, minor = '0'] = line.split(/\s+/);
     const kind = vtype?.toUpperCase();
+    const id = uniqueLinkId(rawId, kind || 'Valve');
+    const from = mapNodeId(rawFrom);
+    const to = mapNodeId(rawTo);
     const diameterM = Number(diam) * diamToM;
-    if (kind === 'PRV') prvs.push({ id, from, to, diameterM, setPressurePa: Number(setting) * lenToM * 1000 * G, minorLossK: Number(minor) || 0 });
-    if (kind === 'PSV') bpvs.push({ id, from, to, diameterM, setPressurePa: Number(setting) * lenToM * 1000 * G, minorLossK: Number(minor) || 0 });
+    if (kind === 'PRV') prvs.push({ id, from, to, diameterM, setPressurePa: Number(setting) * pressToPa, minorLossK: Number(minor) || 0 });
+    if (kind === 'PSV') bpvs.push({ id, from, to, diameterM, setPressurePa: Number(setting) * pressToPa, minorLossK: Number(minor) || 0 });
     if (kind === 'FCV') fcvs.push({ id, from, to, diameterM, setFlowM3s: Number(setting) * flowToM3s });
   }
 
